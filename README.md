@@ -1,0 +1,2 @@
+# kursDJango
+Ciepłe dranie projekt
