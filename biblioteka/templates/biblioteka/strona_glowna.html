@@ -1,0 +1,13 @@
+
+{% extends "biblioteka/base.html" %}
+{% block tresc %}
+<h1>Witaj w bibliotece, {{ imie }}!</h1>
+<p>Liczba książek: {{ ksiazki|length }}</p>
+<ul>
+  {% for ksiazka in ksiazki %}
+    <li>{{ ksiazka|upper }}</li>
+  {% empty %}
+    <li>Brak książek.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

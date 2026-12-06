@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>{% block tytul %}Biblioteka{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'biblioteka/style.css' %}">
+</head>
+<body>
+  <nav>
+    <a href="{% url 'biblioteka:strona_glowna' %}">Start</a>
+    <a href="{% url 'biblioteka:o_nas' %}">O nas</a>
+    <a href="{% url 'biblioteka:powitanie' 'Ala' %}">Powitanie</a>
+  </nav>
+  <main>
+    {% block tresc %}{% endblock %}
+  </main>
+</body>
+</html>
