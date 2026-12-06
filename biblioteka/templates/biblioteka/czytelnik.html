@@ -1,0 +1,21 @@
+{% extends "biblioteka/base.html" %}
+
+{% block tytul %}{{ czytelnik.imie }}{% endblock %}
+
+{% block tresc %}
+  <h1>{{ czytelnik.imie }}</h1>
+  <p>{{ czytelnik.email }}</p>
+  <h2>Historia wypożyczeń</h2>
+  <table>
+    <tr><th>Książka</th><th>Wypożyczona</th><th>Zwrócona</th></tr>
+    {% for w in wypozyczenia %}
+      <tr>
+        <td>{{ w.ksiazka }}</td>
+        <td>{{ w.data_wypozyczenia|date:"d.m.Y" }}</td>
+        <td>{{ w.data_zwrotu|date:"d.m.Y"|default:"jeszcze nie" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">Brak wypożyczeń.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

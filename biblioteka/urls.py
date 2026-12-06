@@ -16,4 +16,8 @@ urlpatterns = [
     path("ksiazka/<int:numer>/edytuj/", views.edytuj_ksiazke, name="edytuj_ksiazke"),
     path("ksiazka/<int:numer>/usun/", views.usun_ksiazke, name="usun_ksiazke"),
     path("autor/dodaj/", views.dodaj_autora, name="dodaj_autora"),
+    path("ksiazka/<int:numer>/wypozycz/", views.wypozycz, name="wypozycz"),
+    
+    path("ksiazka/<int:numer>/zwroc", views.zwroc, name="zwroc"),
+    path("czytelnik/<int:numer>/", views.czytelnik, name="czytelnik"),
 ]
