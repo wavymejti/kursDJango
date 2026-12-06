@@ -7,9 +7,17 @@
   <p>Autor: {{ ksiazka.autor }}</p>
   <p>Rok wydania: {{ ksiazka.rok }}</p>
   <p>Status: {% if ksiazka.dostepna %}dostępna{% else %}wypożyczona{% endif %}</p>
+  {% if ksiazka.dostepna %}
+  <p><a href="{% url 'biblioteka:wypozycz' ksiazka.id %}">Wypożycz</a></p>
+  {% else %}
+    <form method="post" action="{% url 'biblioteka:zwroc' ksiazka.id %}">
+      {% csrf_token %}
+      <button type = "submit">Zwróć</button>
+    </form>
+  {% endif %}
   <p><a href="{% url 'biblioteka:ksiazki' %}">← wszystkie książki</a></p>
-    <p>
-    <a href="{% url 'biblioteka:edytuj_ksiazke' ksiazka.id %}">Edytuj</a> ·
-    <a href="{% url 'biblioteka:usun_ksiazke' ksiazka.id %}">Usuń</a>
+  <p>
+  <a href="{% url 'biblioteka:usun_ksiazke' ksiazka.id %}">Usuń</a>
+  <a href="{% url 'biblioteka:edytuj_ksiazke' ksiazka.id %}">Edytuj</a> ·
   </p>
 {% endblock %}

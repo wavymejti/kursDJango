@@ -1,15 +1,53 @@
 from django.shortcuts import render, get_object_or_404, redirect
-
+from django.contrib import messages
+from django.db import transaction
 from django.db.models import Count, ProtectedError, Q
+from django.utils import timezone
+from .forms import KsiazkaForm, AutorForm, WypozyczenieForm
 
-from .forms import KsiazkaForm, AutorForm
-
-from .models import Autor, Czytelnik, Ksiazka
+from .models import Autor, Czytelnik, Ksiazka, Wypozyczenie
 
 from django.http import HttpResponse
 
 
 # Create your views here.
+def zwroc(request, numer):
+    ksiazka = get_object_or_404(Ksiazka, id=numer)
+    if request.method != "POST":
+        return redirect("biblioteka:ksiazka", ksiazka.id)
+    wypozyczenie = ksiazka.wypozyczenia.filter(data_zwrotu__isnull=True).first()
+    if wypozyczenie is None:
+        messages.error(request, f"„{ksiazka}” nie jest wypożyczona.")
+    else:
+        with transaction.atomic():
+            wypozyczenie.data_zwrotu = timezone.localdate()
+            wypozyczenie.save()
+            ksiazka.dostepna = True
+            ksiazka.save()
+        messages.success(request, f"Zwrócono „{ksiazka}”.")
+    return redirect("biblioteka:ksiazka", ksiazka.id)
+
+def wypozycz(request, numer):
+    ksiazka = get_object_or_404(Ksiazka, id=numer)
+    if request.method == "POST":
+        form = WypozyczenieForm(request.POST)
+        if form.is_valid():
+            czytelnik = form.cleaned_data["czytelnik"]
+            with transaction.atomic():
+                Wypozyczenie.objects.create(ksiazka=ksiazka, czytelnik=czytelnik)
+                ksiazka.dostepna = False
+                ksiazka.save()
+            messages.success(request, f"Wypożyczono „{ksiazka}” dla: {czytelnik}.")
+            return redirect("biblioteka:ksiazka", ksiazka.id)
+    else:
+        form = WypozyczenieForm()
+    return render(request, "biblioteka/formularz.html", {"form": form, "naglowek": f"Wypożycz: {ksiazka}"})
+
+def czytelnik(request, numer):
+    czytelnik = get_object_or_404(Czytelnik, id=numer)
+    wypozyczenia = czytelnik.wypozyczenia.select_related("ksiazka").order_by("-data_wypozyczenia", "-id")
+    return render(request, "biblioteka/czytelnik.html", {"czytelnik": czytelnik, "wypozyczenia": wypozyczenia})
+
 def dodaj_ksiazke(request):
     if request.method == "POST":
         form = KsiazkaForm(request.POST)

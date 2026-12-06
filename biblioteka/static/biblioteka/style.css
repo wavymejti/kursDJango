@@ -2,3 +2,5 @@ body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 1rem;
 nav { display: flex; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #ccc; }
 .wypozyczona { color: #a00; }
 .dostepna { color: #070; }
+.success { background: #e6f4e6; padding: .5rem; }
+.error { background: #f8e0e0; padding: .5rem; }

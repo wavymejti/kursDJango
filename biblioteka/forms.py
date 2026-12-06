@@ -20,3 +20,6 @@ class AutorForm(forms.ModelForm):
     class Meta:
         model = Autor
         fields = ["imie", "nazwisko"]
+
+class WypozyczenieForm(forms.Form):
+    czytelnik = forms.ModelChoiceField(queryset=Czytelnik.objects.order_by("imie"))

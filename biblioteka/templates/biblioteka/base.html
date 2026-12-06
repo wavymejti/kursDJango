@@ -13,6 +13,9 @@
     <a href="{% url 'biblioteka:powitanie' 'Ala' %}">Powitanie</a>
   </nav>
   <main>
+    {% for m in messages %}
+      <p class="{{ m.tags }}">{{ m }}</p>
+    {% endfor %}
     {% block tresc %}{% endblock %}
   </main>
 </body>
