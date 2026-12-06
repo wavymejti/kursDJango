@@ -1,28 +1,72 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
+
+from django.db.models import Count, ProtectedError, Q
+
+from .forms import KsiazkaForm, AutorForm
+
+from .models import Autor, Czytelnik, Ksiazka
+
 from django.http import HttpResponse
 
-KSIAZKI = [
-    {"id": 1, "tytul": "Solaris", "autor": "Stanisław Lem", "rok": 1961, "dostepna": False},
-    {"id": 2, "tytul": "Cyberiada", "autor": "Stanisław Lem", "rok": 1965, "dostepna": False},
-    {"id": 3, "tytul": "Niezwyciężony", "autor": "Stanisław Lem", "rok": 1964, "dostepna": True},
-    {"id": 4, "tytul": "Bieguni", "autor": "Olga Tokarczuk", "rok": 2007, "dostepna": False},
-    {"id": 5, "tytul": "Księgi Jakubowe", "autor": "Olga Tokarczuk", "rok": 2014, "dostepna": True},
-]
 
 # Create your views here.
+def dodaj_ksiazke(request):
+    if request.method == "POST":
+        form = KsiazkaForm(request.POST)
+        if form.is_valid():
+            ksiazka = form.save()
+            return redirect("biblioteka:ksiazka", ksiazka.id)
+    else:
+        form = KsiazkaForm()
+    return render(request, "biblioteka/formularz.html", {"form": form, "naglowek": "dodaj ksiazke"})
+
+def edytuj_ksiazke(request, numer):
+    ksiazka = get_object_or_404(Ksiazka, id=numer)
+    if request.method == "POST":
+        form = KsiazkaForm(request.POST, instance=ksiazka)
+        if form.is_valid():
+            form.save()
+            return redirect("biblioteka:ksiazka", ksiazka.id)
+    else:
+        form = KsiazkaForm(instance=ksiazka)
+    return render(request, "biblioteka/formularz.html", {"form": form, "naglowek": f"edytuj: {ksiazka.tytul}"})
+
+def usun_ksiazke(request, numer):
+    ksiazka = get_object_or_404(Ksiazka, id=numer)
+    if request.method == "POST":
+        try:
+            ksiazka.delete()
+        except ProtectedError:
+            return render(request, "biblioteka/usun.html",
+                          {"obiekt": ksiazka, "blad": "Nie można usunąć: książka ma historię wypożyczeń."})
+        return redirect("biblioteka:ksiazki")
+    return render(request, "biblioteka/usun.html", {"obiekt": ksiazka})
+
+
+def dodaj_autora(request):
+    if request.method == "POST":
+        form = AutorForm(request.POST)
+        if form.is_valid():
+            autor = form.save()
+            return redirect("biblioteka:autor", autor.id)
+    else:
+        form = AutorForm()
+    return render(request, "biblioteka/formularz.html", {"form": form, "naglowek": "Dodaj autora"})
+
 def strona_glowna(request):
     kontekst = {
         "imie":"Ala",
-        "ksiazki": ["Soalris", "Cyberiada", "Bieguni"],
+        "ksiazki": ["Solaris", "Cyberiada", "Bieguni"],
     }
     return render(request, "biblioteka/strona_glowna.html", kontekst)
+
 def ksiazki(request):
-    return render(request, "biblioteka/ksiazki.html", {"ksiazki":KSIAZKI})
+    ksiazki = Ksiazka.objects.select_related("autor")
+    return render(request, "biblioteka/ksiazki.html", {"ksiazki":ksiazki})
 
 def ksiazka(request, numer):
-    for k in KSIAZKI:
-        if k["id"] == numer:
-            return render(request, "biblioteka/ksiazka.html", {ksiazka:k})
+    ksiazka = get_object_or_404(Ksiazka, id=numer)
+    return render(request, "biblioteka/ksiazka.html", {"ksiazka":ksiazka})
 
 
 def o_nas(request):

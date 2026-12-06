@@ -8,4 +8,8 @@
   <p>Rok wydania: {{ ksiazka.rok }}</p>
   <p>Status: {% if ksiazka.dostepna %}dostępna{% else %}wypożyczona{% endif %}</p>
   <p><a href="{% url 'biblioteka:ksiazki' %}">← wszystkie książki</a></p>
+    <p>
+    <a href="{% url 'biblioteka:edytuj_ksiazke' ksiazka.id %}">Edytuj</a> ·
+    <a href="{% url 'biblioteka:usun_ksiazke' ksiazka.id %}">Usuń</a>
+  </p>
 {% endblock %}

@@ -1,0 +1,12 @@
+{% extends "biblioteka/base.html" %}
+
+{% block tytul %} {{ naglowek }} {% endblock %}
+
+{% block tresc %}
+    <h1> {{ naglowek }} </h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Zapisz</button>
+    </form>
+{% endblock %}

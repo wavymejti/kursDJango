@@ -1,0 +1,16 @@
+{% extends "biblioteka/base.html" %}
+
+{% block tytul %}Usuń{% endblock %}
+
+{% block tresc %}
+  <h1>Usunąć „{{ obiekt }}”?</h1>
+  {% if blad %}
+    <p class="wypozyczona">{{ blad }}</p>
+  {% else %}
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit">Tak, usuń</button>
+    </form>
+  {% endif %}
+  <p><a href="{% url 'biblioteka:ksiazki' %}">Wróć do listy</a></p>
+{% endblock %}
