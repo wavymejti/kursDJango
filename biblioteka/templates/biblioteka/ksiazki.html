@@ -1,0 +1,20 @@
+{% extends "biblioteka/base.html" %}
+
+{% block tytul %}Książki{% endblock %}
+
+{% block tresc %}
+  <h1>Książki ({{ ksiazki|length }})</h1>
+  <ul>
+    {% for k in ksiazki %}
+      <li>
+        <a href="{% url 'biblioteka:ksiazka' k.id %}">{{ k.tytul }}</a>
+        — {{ k.autor }}, {{ k.rok }}
+        {% if k.dostepna %}
+          <span class="dostepna">dostępna</span>
+        {% else %}
+          <span class="wypozyczona">wypożyczona</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

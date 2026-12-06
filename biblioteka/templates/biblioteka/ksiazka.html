@@ -1,0 +1,11 @@
+{% extends "biblioteka/base.html" %}
+
+{% block tytul %}{{ ksiazka.tytul }}{% endblock %}
+
+{% block tresc %}
+  <h1>{{ ksiazka.tytul }}</h1>
+  <p>Autor: {{ ksiazka.autor }}</p>
+  <p>Rok wydania: {{ ksiazka.rok }}</p>
+  <p>Status: {% if ksiazka.dostepna %}dostępna{% else %}wypożyczona{% endif %}</p>
+  <p><a href="{% url 'biblioteka:ksiazki' %}">← wszystkie książki</a></p>
+{% endblock %}
