@@ -129,4 +129,4 @@ MAILERS = {
 
 # GitHub Codespaces: strona działa pod adresem https://<nazwa>-8000.app.github.dev
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", ".app.github.dev"]
-CSRF_TRUSTED_ORIGINS = ["https://*.app.github.dev"]
+CSRF_TRUSTED_ORIGINS = ["https://*.app.github.dev", "https://localhost:8000"]
